@@ -7,23 +7,6 @@ This file is the contract for implementation. Keep it in sync with the code. All
 The repository is meant to be open source: **no real domains, IPs, tokens, bot names or subscription content**
 anywhere in the repo. Use `example.com`, `203.0.113.0/24`, `YOUR_BOT_TOKEN` style placeholders.
 
-## Stack
-
-- TypeScript, Node 22+, pnpm workspace.
-- Server: Hono (`@hono/node-server`), SQLite via `better-sqlite3` + Drizzle ORM (migrations checked in).
-- Admin UI: React 19 + Vite + Tailwind 4, built into static assets served by the server under `/admin`.
-- Tests: Vitest. Lint/format: Biome.
-- Single Docker image (multi-stage), `docker-compose.yml` example. Health check `GET /healthz` → 200.
-
-## Layout
-
-```
-apps/server     Hono app, Telegram bot, decision engine, audit, log ingest
-apps/admin      React admin SPA
-packages/core   pure logic shared by server + tests: client detection, decision function, token hashing
-config.example.yaml, .env.example, Dockerfile, docker-compose.yml, README.md (English), LICENSE (MIT)
-```
-
 ## Concepts and data model (SQLite)
 
 - `resources`: id, slug (URL path, e.g. `/clash`), kind (`file` | `inline` | `upstream`), source (file path under a
@@ -136,7 +119,7 @@ the user's nodes. Always non-2xx so clients keep the cached copy.
 - `not_found`: 404 identical to the fronting web server's static 404 (configurable body).
 - Header `X-Request-Id` on every response.
 
-## Telegram (apps/server/bot)
+## Telegram (`apps/server/src/bot/telegram.ts`)
 
 - Mode `polling` (default, getUpdates long poll) or `webhook` (secret path + `X-Telegram-Bot-Api-Secret-Token`).
 - Only `owner_chat_ids` may act; everything else is ignored and audited.

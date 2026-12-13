@@ -7,6 +7,7 @@
     "node": ">=22"
   },
   "scripts": {
+    "check": "pnpm build && pnpm lint && pnpm -r exec tsc --noEmit && pnpm test && if [ \"$CHECK_UI\" = 1 ]; then pnpm test:ui; else echo '跳过 UI 测试：缺少 CHECK_UI=1（会重建 SQLite 测试库并更新截图） / Skipping UI tests: set CHECK_UI=1 to reseed SQLite and refresh screenshots'; fi",
     "test": "pnpm -r test",
     "build": "pnpm -r build",
     "lint": "biome check .",

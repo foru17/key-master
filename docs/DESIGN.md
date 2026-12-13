@@ -4,27 +4,15 @@ The admin UI is where the owner audits who fetched what, approves or revokes acc
 resources. It follows the Vercel / Cloudflare dashboard language: neutral surfaces, hairline borders, one quiet
 accent, dense data set in a monospace face, and tables whose columns line up exactly.
 
-## Tokens (`apps/admin/src/style.css`)
+## Tokens
 
 Light is the bare `:root` / `[data-theme="light"]`; dark is `[data-theme="dark"]` and
 `@media (prefers-color-scheme: dark)` for `system`. Tokens are also scoped by `[data-theme]` so the settings page
 can preview both themes side by side.
 
-| token | light | dark | use |
-|---|---|---|---|
-| `--bg-page` | `#fafafa` | `#0a0a0a` | app background, sidebar |
-| `--bg` | `#ffffff` | `#111111` | tables, cards, dialogs, inputs |
-| `--bg-subtle` | `#f5f5f5` | `#171717` | table header, hover, code boxes |
-| `--bg-muted` | `#ededed` | `#222222` | selected nav item, meters |
-| `--border` | `#eaeaea` | `#262626` | every hairline |
-| `--border-strong` | `#d4d4d4` | `#3a3a3a` | hover borders, switch track |
-| `--fg` | `#171717` | `#ededed` | primary text |
-| `--fg-muted` | `#616161` | `#a1a1a1` | secondary text; ≥ 4.5:1 on `--bg`, `--bg-page`, `--bg-subtle` |
-| `--fg-faint` | `#8f8f8f` | `#707070` | placeholders and decoration only, never body text |
-| `--primary-bg` / `--primary-fg` | `#171717` / `#fff` | `#ededed` / `#0a0a0a` | primary button, brand mark, avatar |
-| `--accent` / `--accent-ring` | `#0a6cdf` | `#4b9dff` | focus ring |
-| `--{green,amber,red,blue,gray}-{fg,bg}` | | | status badges (dot + tinted background) |
-| `--chart-1` / `--chart-2` | `#0a6cdf` / `#e5484d` | `#3b8eff` / `#ff6369` | allowed / denied series, meters |
+See [the admin stylesheet](../apps/admin/src/style.css) for both palettes and focus rings.
+Keep `--fg-muted` at ≥ 4.5:1 on `--bg`, `--bg-page` and `--bg-subtle`. Reserve `--fg-faint` for
+placeholders and decoration, never body text. Use `--chart-1` for allowed and `--chart-2` for denied.
 
 Status mapping: allow / active / enabled / public → green; deny / revoked → red; pending / approval required →
 amber (a request waiting for the owner, not a failure); token only / device token → blue; expired / not found →
@@ -32,17 +20,11 @@ gray.
 
 ## Type
 
-- UI: `Geist Variable` (`@fontsource-variable/geist`, bundled locally), fallback system + PingFang / YaHei.
-- Data: `Geist Mono Variable` (`@fontsource-variable/geist-mono`) with `tabular-nums` for IPs, paths, request ids,
-  tokens, ASNs, counts, durations and times (`.cell-mono`).
-- Scale: 11 (meta) / 12 (table header, badges, labels) / 13 (table cells, buttons) / 14 (body) / 16 (dialog
-  title) / 24 (page title, semibold, -0.02em) / 28 (stat numbers, mono).
+- Use monospace with `tabular-nums` for IPs, paths, request ids, tokens, ASNs, counts, durations and times.
 
 ## Spacing and shape
 
-- 4px grid. Page gutter 24px (16px on phones); content max width 1200px (+ gutters), centred.
-- Radius: 6px controls, 8px tables/cards/popovers, 12px dialogs. Shadows only on buttons (1px), popovers and
-  dialogs.
+- Centre the content and narrow the gutters on phones. Reserve shadows for buttons, popovers and dialogs.
 
 ## Layout
 
